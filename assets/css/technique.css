@@ -205,7 +205,10 @@ html.is-dissolved .dissolve-unit {
   padding: 0 5vw;
   pointer-events: none;
   text-align: center;
-  font-family: inherit;
+  /* Bankai and Domain Expansion are title cards, not page copy -- a high-
+     contrast old-style serif reads as the announcement it is. Naruto has no
+     incantation, so this rule only ever paints those two. */
+  font-family: "Cormorant Garamond", "Times New Roman", Times, serif;
   color: var(--inc-core);
   -webkit-font-smoothing: antialiased;
 }
@@ -224,27 +227,29 @@ html.is-dissolved .dissolve-unit {
   text-shadow: 0 0 3px var(--inc-core), 0 0 10px var(--inc-core), 0 0 28px var(--inc-halo);
 }
 
-/* Sized just above body copy. The site's own face carries it, so the
-   incantation reads as this page raising its voice rather than as a
-   title card borrowed from somewhere else.
+/* Both lines are sized up from the body-copy scale they used under the mono
+   face: Garamond's x-height is short, so the same rem value reads smaller.
 
    Tracking hangs a gap off the last character, which would sit the line left
    of centre. It is static now, so a matching negative margin cancels it
    exactly. */
 .incant__line--word {
-  letter-spacing: 0.22em;
-  margin-right: -0.22em;
-  font-size: clamp(0.68rem, 1.5vw, 0.8rem);
-  font-weight: 400;
+  letter-spacing: 0.34em;
+  margin-right: -0.34em;
+  font-size: clamp(0.95rem, 2.1vw, 1.15rem);
+  font-weight: 500;
   text-transform: uppercase;
   opacity: 0.9;
 }
 
+/* The technique's name, set larger and in italic -- the flourish the word
+   above deliberately does not have. */
 .incant__line--name {
-  letter-spacing: 0.02em;
-  margin-right: -0.02em;
-  font-size: clamp(0.9rem, 2.3vw, 1.3rem);
-  font-weight: 500;
+  letter-spacing: 0.03em;
+  margin-right: -0.03em;
+  font-size: clamp(1.6rem, 4.2vw, 2.6rem);
+  font-style: italic;
+  font-weight: 400;
 }
 
 /* Whole words, not characters. Each one settles as a unit and the next waits
