@@ -105,6 +105,17 @@ const drawBar = (percent) => {
   preloaderBar.textContent = `[${bar}] ${String(Math.round(percent)).padStart(3, " ")}%`;
 };
 
+/* The loading bar plays once per visit, not every time you come back from another page. */
+const alreadyLoaded = () => {
+  try {
+    const seen = sessionStorage.getItem("preloaded") === "true";
+    sessionStorage.setItem("preloaded", "true");
+    return seen;
+  } catch {
+    return false;
+  }
+};
+
 const finish = () => {
   document.body.classList.remove("is-loading");
   preloader.classList.add("is-done");
@@ -113,6 +124,10 @@ const finish = () => {
 };
 
 if (!preloader || !preloaderBar) {
+  startReveals();
+} else if (alreadyLoaded()) {
+  preloader.remove();
+  document.body.classList.remove("is-loading");
   startReveals();
 } else if (reduceMotion) {
   finish();
