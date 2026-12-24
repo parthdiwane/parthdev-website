@@ -4,7 +4,8 @@ Simple static portfolio site.
 
 ## Structure
 
-- `index.html`: main single-page site
+- `index.html`: home page (about, experience)
+- `works.html`: projects and papers
 - `assets/js/main.js`: scroll reveal, smooth scrolling, and compact header behavior
 
 ## Local preview

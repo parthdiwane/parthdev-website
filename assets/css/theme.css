@@ -13,17 +13,17 @@
   color-scheme: dark;
 
   /* canonical */
-  --bg: #232326;
-  --surface: #1c1c1f;
-  --text: #8e8e95;
-  --heading: #adadb4;
-  --accent: #adadb4;
+  --bg: #161614;
+  --surface: #11110f;
+  --text: #97948b;
+  --heading: #b8b5ab;
+  --accent: #b8b5ab;
   --border: rgba(255, 255, 255, 0.14);
 
   /* derived-but-not-computable */
   --hairline: rgba(255, 255, 255, 0.07);
-  --muted: #6f6f76;
-  --nav-fill: rgba(35, 35, 38, 0.85);
+  --muted: #79766e;
+  --nav-fill: rgba(19, 19, 17, 0.85); /* a touch under --bg: the blur lets some lifted grain through */
   --rule: rgba(255, 255, 255, 0.4);
   --rule-hi: #ffffff;
   --rule-glow: rgba(255, 255, 255, 0.45);
@@ -31,9 +31,27 @@
   --panel-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
   --panel-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 
-  /* glyph field (read by background.js) */
-  --field-ink: #c4c4cc;
-  --field-ripple: #8ab8ff;
+  /* paper grain: a tile of white noise laid over --bg, which is what lifts it to charcoal */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-strength: 0.3;
+
+  /* koi pond (read by background.js) */
+  --koi-white: #e8e5dd;
+  --koi-orange: #f08c4e;
+  --koi-red: #ec5a4c;
+  --koi-black: #6b675e;
+  --water: #8e8a80;
+  --water-hi: #8fc9ae;
+  --petal-hi: #f8cfd4;
+  --petal: #eea3ad;
+  --petal-lo: #b8616f;
+  --bark: #a58b74;
+  --moss: #87a077;
+
+  /* brand colours, for the names picked out in the bio */
+  --ucsb-navy: #003660;
+  --ucsb-gold: #febc11;
+  --cisco-blue: #049fd9;
 
   --max: 720px;
   --nav-h: 62px;
@@ -94,15 +112,40 @@ body.is-loading {
   overflow: hidden;
 }
 
-/* ---------- glyph field ---------- */
+/* ---------- grain + koi pond ---------- */
 
+/* The pond sits under the grain so the koi pick up the texture too. Anything
+   with its own opaque fill needs its own layer of grain to match the page. */
 .bg-field {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -2;
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+body::before,
+.nav::before,
+.preloader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--grain);
+  opacity: var(--grain-strength);
+  pointer-events: none;
+}
+
+body::before {
+  position: fixed;
+}
+
+@media print {
+  .bg-field,
+  body::before {
+    display: none;
+  }
 }
 
 .page {
@@ -196,7 +239,7 @@ body.is-loading {
 
 .nav__link:hover,
 .nav__link:focus-visible,
-.nav__link[aria-current="true"] {
+.nav__link[aria-current] {
   color: var(--text-strong);
 }
 
@@ -205,7 +248,7 @@ body.is-loading {
 .wrap {
   margin: 0 auto;
   max-width: var(--max);
-  padding: 0 24px 96px;
+  padding: 0 24px calc(96px + var(--clearing, 0px)); /* background.js sets the clearing, for the bonsai */
 }
 
 section {
@@ -215,6 +258,15 @@ section {
 
 section:first-of-type {
   padding-top: 44px;
+}
+
+.page-title {
+  margin: 44px 0 0;
+  font-size: 1.15rem;
+}
+
+.page-title + section {
+  padding-top: 28px;
 }
 
 .label {
@@ -296,10 +348,6 @@ a {
 
 /* ---------- projects ---------- */
 
-.subblock {
-  margin-top: 36px;
-}
-
 .projects {
   display: flex;
   flex-direction: column;
@@ -323,13 +371,31 @@ strong {
   color: var(--text-strong);
 }
 
-/* ---------- contact ---------- */
+/* ---------- names picked out in the bio ---------- */
 
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 28px;
+.mark--ucsb,
+.boxed {
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.mark {
+  font-weight: 700;
+}
+
+.mark--ucsb {
+  background: var(--ucsb-navy);
+  color: var(--ucsb-gold);
+}
+
+.mark--cisco {
+  color: var(--cisco-blue);
+}
+
+.boxed {
+  border: 1px solid var(--text-dim);
+  color: var(--text-strong);
 }
 
 /* ---------- reveal ---------- */
@@ -379,7 +445,7 @@ strong {
   }
 
   .wrap {
-    padding: 0 20px 110px;
+    padding: 0 20px calc(110px + var(--clearing, 0px));
   }
 }
 
